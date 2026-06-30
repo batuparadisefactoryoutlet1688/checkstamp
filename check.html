@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Galaxy Passport</title>
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<script src="js/config.js"></script>
+
+<script src="js/position.js"></script>
+
+<style>
+
+body{
+
+margin:0;
+padding:0;
+
+background:#020d25;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:100vh;
+
+overflow-x:hidden;
+
+}
+
+#passportArea{
+
+position:relative;
+
+width:100%;
+max-width:430px;
+
+margin:auto;
+
+}
+
+#passportImage{
+
+width:100%;
+
+display:block;
+
+user-select:none;
+
+pointer-events:none;
+
+}
+
+.hotspot{
+
+position:absolute;
+
+background:transparent;
+
+cursor:pointer;
+
+z-index:20;
+
+}
+
+.stamp{
+
+position:absolute;
+
+display:none;
+
+pointer-events:none;
+
+z-index:15;
+
+}
+
+#memberInfo{
+
+position:absolute;
+
+left:50%;
+
+top:20px;
+
+transform:translateX(-50%);
+
+background:rgba(0,0,0,.55);
+
+color:white;
+
+padding:10px 18px;
+
+border-radius:12px;
+
+font-size:14px;
+
+font-family:Arial;
+
+text-align:center;
+
+z-index:50;
+
+min-width:220px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="passportArea">
+
+<div id="memberInfo">
+
+Loading...
+
+</div>
+
+<img
+id="passportImage"
+src="images/passport.png">
+
+<!-- =====================
+INSTAGRAM
+===================== -->
+
+<div
+id="ig1"
+class="hotspot">
+</div>
+
+<div
+id="ig2"
+class="hotspot">
+</div>
+
+<div
+id="ig3"
+class="hotspot">
+</div>
+
+<div
+id="ig4"
+class="hotspot">
+</div>
+
+<div
+id="ig5"
+class="hotspot">
+</div>
+
+<div
+id="ig6"
+class="hotspot">
+</div>
+
+<!-- =====================
+WHATSAPP
+===================== -->
+
+<div
+id="wa"
+class="hotspot">
+</div>
+
+<!-- =====================
+STAMP
+===================== -->
+
+<img
+id="stamp1"
+class="stamp"
+src="images/Stamp1.png">
+
+<img
+id="stamp2"
+class="stamp"
+src="images/Stamp2.png">
+
+<img
+id="stamp3"
+class="stamp"
+src="images/Stamp3.png">
+
+<img
+id="stamp4"
+class="stamp"
+src="images/Stamp4.png">
+
+<img
+id="stamp5"
+class="stamp"
+src="images/Stamp5.png">
+
+<img
+id="stamp6"
+class="stamp"
+src="images/Stamp6.png">
+
+<img
+id="stamp7"
+class="stamp"
+src="images/Stamp7.png">
+
+<img
+id="stamp8"
+class="stamp"
+src="images/Stamp8.png">
+
+<script>
+const passportImage =
+document.getElementById("passportImage");
+
+// ======================================
+// KONVERSI KOORDINAT
+// ======================================
+
+function scaleX(value){
+
+    return (
+        value / PASSPORT.width
+    ) * passportImage.clientWidth;
+
+}
+
+function scaleY(value){
+
+    return (
+        value / PASSPORT.height
+    ) * passportImage.clientHeight;
+
+}
+
+// ======================================
+// HOTSPOT
+// ======================================
+
+function setHotspot(id,obj,width,height){
+
+    const el =
+    document.getElementById(id);
+
+    el.style.left =
+    scaleX(obj.x) + "px";
+
+    el.style.top =
+    scaleY(obj.y) + "px";
+
+    el.style.width =
+    scaleX(width) + "px";
+
+    el.style.height =
+    scaleY(height) + "px";
+
+    el.onclick=function(){
+
+        window.open(
+            obj.url,
+            "_blank"
+        );
+
+    };
+
+}
+
+// ======================================
+// POSISI STAMP
+// ======================================
+
+function setStamp(id,obj){
+
+    const el =
+    document.getElementById(id);
+
+    el.style.left =
+    scaleX(obj.x) + "px";
+
+    el.style.top =
+    scaleY(obj.y) + "px";
+
+    el.style.width =
+    scaleX(
+        SIZE.stamp.width
+    ) + "px";
+
+    el.style.height =
+    scaleY(
+        SIZE.stamp.height
+    ) + "px";
+
+}
+
+// ======================================
+// REFRESH LAYOUT
+// ======================================
+
+function refreshLayout(){
+
+    // Instagram
+
+    for(
+
+        let i=0;
+
+        i<INSTAGRAM.length;
+
+        i++
+
+    ){
+
+        setHotspot(
+
+            "ig"+(i+1),
+
+            INSTAGRAM[i],
+
+            SIZE.instagram.width,
+
+            SIZE.instagram.height
+
+        );
+
+    }
+
+    // WhatsApp
+
+    setHotspot(
+
+        "wa",
+
+        WHATSAPP,
+
+        WHATSAPP.width,
+
+        WHATSAPP.height
+
+    );
+
+    // Stamp
+
+    for(
+
+        let i=1;
+
+        i<=8;
+
+        i++
+
+    ){
+
+        setStamp(
+
+            "stamp"+i,
+
+            STAMP[i]
+
+        );
+
+    }
+
+}
+
+// ======================================
+// LOAD
+// ======================================
+
+passportImage.onload =
+refreshLayout;
+
+window.onresize =
+refreshLayout;
+
+</script>
+
+<script src="js/check.js"></script>
+
+</div>
+
+</body>
+
+</html>

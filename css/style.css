@@ -1,0 +1,212 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(
+    rgba(0,10,30,.82),
+    rgba(0,20,60,.90)
+    ),
+    url("../images/bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    color:white;
+
+}
+
+.container{
+
+    width:100%;
+    max-width:420px;
+
+    padding:20px;
+
+}
+
+.login-card{
+
+    background:rgba(8,25,55,.65);
+
+    backdrop-filter:blur(14px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:25px;
+
+    padding:35px 25px;
+
+    box-shadow:
+
+    0 0 20px rgba(0,170,255,.35),
+
+    0 0 60px rgba(0,60,255,.18);
+
+}
+
+.title{
+
+    text-align:center;
+
+    font-size:30px;
+
+    color:#ffffff;
+
+    text-shadow:
+
+    0 0 10px #00bfff,
+
+    0 0 25px #008cff;
+
+}
+
+.subtitle{
+
+    margin-top:12px;
+
+    text-align:center;
+
+    color:#d9e8ff;
+
+    font-size:15px;
+
+    letter-spacing:2px;
+
+    margin-bottom:35px;
+
+}
+
+.input{
+
+    width:100%;
+
+    padding:16px;
+
+    border-radius:12px;
+
+    border:2px solid #2d7fff;
+
+    background:#ffffff;
+
+    color:#111;
+
+    font-size:18px;
+
+    text-align:center;
+
+    outline:none;
+
+    transition:.25s;
+
+}
+
+.input:focus{
+
+    border-color:#00d5ff;
+
+    box-shadow:
+
+    0 0 18px rgba(0,200,255,.7);
+
+}
+
+.btn{
+
+    margin-top:25px;
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:
+
+    linear-gradient(
+    90deg,
+    #005eff,
+    #00bfff
+    );
+
+    transition:.25s;
+
+    box-shadow:
+
+    0 0 18px rgba(0,170,255,.45);
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+
+    0 0 28px rgba(0,170,255,.8);
+
+}
+
+.btn:active{
+
+    transform:scale(.98);
+
+}
+
+.message{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    min-height:24px;
+
+    color:#ffcccb;
+
+    font-size:15px;
+
+}
+
+@media(max-width:480px){
+
+.title{
+
+    font-size:25px;
+
+}
+
+.subtitle{
+
+    font-size:14px;
+
+}
+
+.login-card{
+
+    padding:28px 20px;
+
+}
+
+}
