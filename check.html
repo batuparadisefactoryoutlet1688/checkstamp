@@ -256,10 +256,18 @@ function setHotspot(id,obj,width,height){
     document.getElementById(id);
 
     el.style.left =
-    scaleX(obj.x) + "px";
+    (
+        scaleX(obj.x)
+        -
+        scaleX(width)/2
+    ) + "px";
 
     el.style.top =
-    scaleY(obj.y) + "px";
+    (
+        scaleY(obj.y)
+        -
+        scaleY(height)/2
+    ) + "px";
 
     el.style.width =
     scaleX(width) + "px";
@@ -272,6 +280,7 @@ function setHotspot(id,obj,width,height){
         window.open(
             obj.url,
             "_blank"
+
         );
 
     };
@@ -288,10 +297,18 @@ function setStamp(id,obj){
     document.getElementById(id);
 
     el.style.left =
-    scaleX(obj.x) + "px";
+    (
+        scaleX(obj.x)
+        -
+        scaleX(SIZE.stamp.width)/2
+    ) + "px";
 
     el.style.top =
-    scaleY(obj.y) + "px";
+    (
+        scaleY(obj.y)
+        -
+        scaleY(SIZE.stamp.height)/2
+    ) + "px";
 
     el.style.width =
     scaleX(
