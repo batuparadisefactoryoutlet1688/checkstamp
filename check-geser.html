@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Galaxy Passport - Geser</title>
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<script src="js/config.js"></script>
+
+<script src="js/position.js"></script>
+
+<style>
+
+body{
+
+margin:0;
+padding:0;
+
+background:#020d25;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:100vh;
+
+overflow-x:hidden;
+
+}
+
+#passportArea{
+
+position:relative;
+
+width:100%;
+max-width:430px;
+
+margin:auto;
+
+touch-action:pan-y;
+
+}
+
+#passportImage{
+
+width:100%;
+
+display:block;
+
+user-select:none;
+
+pointer-events:none;
+
+}
+
+.stamp{
+
+position:absolute;
+
+display:none;
+
+pointer-events:none;
+
+z-index:15;
+
+}
+
+#memberInfo{
+
+position:absolute;
+
+left:50%;
+
+top:20px;
+
+transform:translateX(-50%);
+
+background:rgba(0,0,0,.55);
+
+color:white;
+
+padding:10px 18px;
+
+border-radius:12px;
+
+font-size:14px;
+
+font-family:Arial;
+
+text-align:center;
+
+z-index:50;
+
+min-width:220px;
+
+transition:opacity .15s;
+
+}
+
+/* ============================
+NAVIGATION BAR
+============================ */
+
+#navBar{
+
+position:fixed;
+
+left:50%;
+
+bottom:22px;
+
+transform:translateX(-50%);
+
+z-index:100;
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+background:rgba(0,10,30,.75);
+
+backdrop-filter:blur(10px);
+
+border:1px solid rgba(255,255,255,.18);
+
+padding:10px 14px;
+
+border-radius:16px;
+
+box-shadow:0 0 20px rgba(0,170,255,.35);
+
+font-family:Arial;
+
+}
+
+.navBtn{
+
+width:44px;
+
+height:44px;
+
+border:none;
+
+border-radius:12px;
+
+background:linear-gradient(90deg,#005eff,#00bfff);
+
+color:white;
+
+font-size:20px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+user-select:none;
+
+transition:.2s;
+
+}
+
+.navBtn:active{
+
+transform:scale(.92);
+
+}
+
+#passportInput{
+
+width:110px;
+
+text-align:center;
+
+font-size:18px;
+
+font-weight:bold;
+
+padding:10px 4px;
+
+border-radius:10px;
+
+border:2px solid #2d7fff;
+
+outline:none;
+
+color:#111;
+
+}
+
+#navStatus{
+
+position:fixed;
+
+top:14px;
+
+right:14px;
+
+z-index:100;
+
+background:rgba(0,0,0,.5);
+
+color:#9fd8ff;
+
+font-family:Arial;
+
+font-size:12px;
+
+padding:6px 10px;
+
+border-radius:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="navStatus">Geser: ‹ ›  |  Enter: lompat</div>
+
+<div id="passportArea">
+
+<div id="memberInfo">
+
+Loading...
+
+</div>
+
+<img
+id="passportImage"
+src="images/passport.png">
+
+<!-- =====================
+STAMP
+===================== -->
+
+<img id="stamp1" class="stamp" src="images/Stamp1.png">
+<img id="stamp2" class="stamp" src="images/Stamp2.png">
+<img id="stamp3" class="stamp" src="images/Stamp3.png">
+<img id="stamp4" class="stamp" src="images/Stamp4.png">
+<img id="stamp5" class="stamp" src="images/Stamp5.png">
+<img id="stamp6" class="stamp" src="images/Stamp6.png">
+<img id="stamp7" class="stamp" src="images/Stamp7.png">
+<img id="stamp8" class="stamp" src="images/Stamp8.png">
+
+</div>
+
+<!-- =====================
+NAVIGASI GESER PASSPORT
+===================== -->
+
+<div id="navBar">
+
+    <button id="prevBtn" class="navBtn">‹</button>
+
+    <input
+        type="number"
+        id="passportInput"
+        inputmode="numeric">
+
+    <button id="nextBtn" class="navBtn">›</button>
+
+</div>
+
+<script>
+const passportImage =
+document.getElementById("passportImage");
+
+function scaleX(value){
+    return (value / PASSPORT.width) * passportImage.clientWidth;
+}
+
+function scaleY(value){
+    return (value / PASSPORT.height) * passportImage.clientHeight;
+}
+
+function setStamp(id,obj){
+
+    const el = document.getElementById(id);
+
+    el.style.left =
+    (scaleX(obj.x) - scaleX(SIZE.stamp.width)/2) + "px";
+
+    el.style.top =
+    (scaleY(obj.y) - scaleY(SIZE.stamp.height)/2) + "px";
+
+    el.style.width = scaleX(SIZE.stamp.width) + "px";
+    el.style.height = scaleY(SIZE.stamp.height) + "px";
+
+}
+
+function refreshLayout(){
+
+    for(let i=1;i<=8;i++){
+        setStamp("stamp"+i, STAMP[i]);
+    }
+
+}
+
+passportImage.onload = refreshLayout;
+window.onresize = refreshLayout;
+
+</script>
+
+<script src="js/check-geser.js"></script>
+
+</body>
+
+</html>
